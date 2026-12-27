@@ -68,3 +68,10 @@ Tasks are stored separately on each Mac and do not sync.
 - Each column heading is a menu for that column's language.
 
 The code is in `src/`: index.html, styles.css, i18n.js, translate.js, app.js.
+
+## Themes and languages
+- ☾ / ☀ switches dark and light mode.
+- The top menu changes the app language (Armenian, English, Russian).
+- Each column heading is a menu for that column's language.
+
+The code is in `src/`: index.html, styles.css, i18n.js, translate.js, app.js.
