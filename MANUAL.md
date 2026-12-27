@@ -24,3 +24,40 @@ Requires Xcode Command Line Tools, Rust and Node.js.
     npm run build
 
 The app is created in `src-tauri/target/release/bundle/macos/`.
+
+## Install on any Mac
+
+Each Mac builds its own copy, so this works on both Apple Silicon and Intel
+(if its macOS is recent enough for these tools).
+
+### 1. Install the tools (once per Mac)
+
+    xcode-select --install
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+Install Node.js LTS from https://nodejs.org and GitHub CLI from
+https://cli.github.com, then reopen Terminal and sign in:
+
+    gh auth login
+
+### 2. Download, build and install
+
+    cd ~/Downloads
+    gh repo clone dayflow
+    cd dayflow
+    npm install
+    npm run build
+    ditto src-tauri/target/release/bundle/macos/Dayflow.app /Applications/Dayflow.app
+    open /Applications/Dayflow.app
+
+### Update later
+
+Quit Dayflow, then run:
+
+    cd ~/Downloads/dayflow
+    git pull
+    npm install
+    npm run build
+    ditto src-tauri/target/release/bundle/macos/Dayflow.app /Applications/Dayflow.app
+
+Tasks are stored separately on each Mac and do not sync.
